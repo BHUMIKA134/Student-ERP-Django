@@ -1,402 +1,175 @@
-{% extends 'base.html' %}
+{% extends 'base.html' %} {% block content %}
 
-
-
-{% block content %}
-
-
-
-<h1 class="mb-5">
-
-Welcome to Student ERP
-
-</h1>
-
-
-
-
+<h1 class="mb-5">Welcome to Student ERP</h1>
 
 <!-- Top Cards -->
 
 <div class="row g-4">
+  <!-- Students -->
 
+  <div class="col-md-3">
+    <div class="card dashboard-card p-4">
+      <h5>👨‍🎓 Students</h5>
 
+      <h1>{{student_count}}</h1>
 
-<!-- Students -->
+      <p>Registered Students</p>
+    </div>
+  </div>
 
-<div class="col-md-3">
+  <!-- Teachers -->
 
+  <div class="col-md-3">
+    <div class="card dashboard-card p-4">
+      <h5>👨‍🏫 Teachers</h5>
 
-<div class="card dashboard-card p-4">
+      <h1>{{teacher_count}}</h1>
 
+      <p>Faculty Members</p>
+    </div>
+  </div>
 
-<h5>
+  <!-- Attendance -->
 
-👨‍🎓 Students
+  <div class="col-md-3">
+    <div class="card dashboard-card p-4">
+      <h5>📅 Attendance</h5>
 
-</h5>
+      <h1>{{attendance_percentage}}%</h1>
 
+      <p>Overall Attendance</p>
+    </div>
+  </div>
 
-<h1>
+  <!-- Results -->
 
-{{student_count}}
+  <div class="col-md-3">
+    <div class="card dashboard-card p-4">
+      <h5>📊 Results</h5>
 
-</h1>
+      <h1>{{result_count}}</h1>
 
-
-<p>
-
-Registered Students
-
-</p>
-
-
+      <p>Total Results</p>
+    </div>
+  </div>
 </div>
-
-
-</div>
-
-
-
-
-
-<!-- Teachers -->
-
-<div class="col-md-3">
-
-
-<div class="card dashboard-card p-4">
-
-
-<h5>
-
-👨‍🏫 Teachers
-
-</h5>
-
-
-<h1>
-
-{{teacher_count}}
-
-</h1>
-
-
-<p>
-
-Faculty Members
-
-</p>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-<!-- Attendance -->
-
-<div class="col-md-3">
-
-
-<div class="card dashboard-card p-4">
-
-
-<h5>
-
-📅 Attendance
-
-</h5>
-
-
-<h1>
-
-{{attendance_percentage}}%
-
-</h1>
-
-
-<p>
-
-Overall Attendance
-
-</p>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-<!-- Results -->
-
-<div class="col-md-3">
-
-
-<div class="card dashboard-card p-4">
-
-
-<h5>
-
-📊 Results
-
-</h5>
-
-
-<h1>
-
-{{result_count}}
-
-</h1>
-
-
-<p>
-
-Total Results
-
-</p>
-
-
-</div>
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
 
 <!-- Chart + Result Overview -->
 
-
 <div class="row mt-5 g-4">
+  <!-- Attendance Chart -->
 
+  <div class="col-md-6">
+    <div class="card p-4 attendance-card">
+      <h5 class="mb-3">📅 Attendance Overview</h5>
 
+      <div class="chart-container">
+        <canvas id="attendanceChart"></canvas>
+      </div>
+    </div>
+  </div>
 
+  <!-- Result Overview -->
 
+  <div class="col-md-6">
+    <div class="card p-4 result-card">
+      <h5>📊 Result Summary</h5>
 
-<!-- Attendance Chart -->
+      <h1>{{result_count}}</h1>
 
+      <p>Total Results Uploaded</p>
 
-<div class="col-md-6">
-
-
-<div class="card p-4 attendance-card">
-
-
-<h5 class="mb-3">
-
-📅 Attendance Overview
-
-</h5>
-
-
-
-<div class="chart-container">
-
-<canvas id="attendanceChart"></canvas>
-
+      <a href="/results/" class="btn btn-primary"> View Results </a>
+    </div>
+  </div>
 </div>
-
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-
-<!-- Result Overview -->
-
-
-<div class="col-md-6">
-
-
-<div class="card p-4 result-card">
-
-
-<h5>
-
-📊 Result Summary
-
-</h5>
-
-
-<h1>
-
-{{result_count}}
-
-</h1>
-
-
-<p>
-
-Total Results Uploaded
-
-</p>
-
-
-
-<a href="/results/" class="btn btn-primary">
-
-View Results
-
-</a>
-
-
-
-</div>
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
-
 
 <!-- System Overview -->
 
-
 <div class="card mt-5 p-4">
+  <h3>System Overview</h3>
 
-
-<h3>
-
-System Overview
-
-</h3>
-
-
-
-<p>
-
-Manage students, teachers, attendance and results from one place.
-
-</p>
-
-
+  <p>Manage students, teachers, attendance and results from one place.</p>
 </div>
-
-
-
-
-
-
 
 <!-- Chart Script -->
 
-
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-
 
 <script>
 
 
-const ctx = document.getElementById('attendanceChart');
+  const ctx = document.getElementById('attendanceChart');
 
 
 
-new Chart(ctx, {
+  new Chart(ctx, {
 
 
-    type: 'doughnut',
+      type: 'doughnut',
 
 
-    data: {
+      data: {
 
 
-        labels: [
+          labels: [
 
-            'Present',
+              'Present',
 
-            'Absent'
+              'Absent'
 
-        ],
-
-
-
-        datasets: [{
-
-
-            data: [
-
-                {{present_count}},
-
-                {{absent_count}}
-
-            ]
-
-
-        }]
-
-
-    },
+          ],
 
 
 
-    options:{
+          datasets: [{
 
 
-        responsive:true,
+              data: [
+
+                  {{present_count}},
+
+                  {{absent_count}}
+
+              ]
 
 
-        maintainAspectRatio:false,
+          }]
 
 
-        plugins:{
-
-
-            legend:{
-
-
-                position:'bottom'
-
-
-            }
-
-
-        }
-
-
-    }
+      },
 
 
 
-});
+      options:{
+
+
+          responsive:true,
+
+
+          maintainAspectRatio:false,
+
+
+          plugins:{
+
+
+              legend:{
+
+
+                  position:'bottom'
+
+
+              }
+
+
+          }
+
+
+      }
 
 
 
+  });
 </script>
-
-
 
 {% endblock %}

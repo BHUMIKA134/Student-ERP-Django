@@ -15,22 +15,11 @@ class Student(models.Model):
 
     address = models.TextField()
 
-    photo = models.ImageField(
-        upload_to='students/',
-        blank=True,
-        null=True
-    )
+    photo = models.ImageField(upload_to="students/", blank=True, null=True)
 
-    document = models.FileField(
-        upload_to='documents/',
-        blank=True,
-        null=True
-    )  
+    document = models.FileField(upload_to="documents/", blank=True, null=True)
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
-
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.name

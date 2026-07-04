@@ -1,242 +1,79 @@
-{% extends 'base.html' %}
-
-
-{% block content %}
-
+{% extends 'base.html' %} {% block content %}
 
 <div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Attendance</h1>
 
-
-<h1>
-Attendance
-</h1>
-
-
-<a href="/attendance/mark/" class="btn btn-primary">
-
-+ Mark Attendance
-
-</a>
-
-
+  <a href="/attendance/mark/" class="btn btn-primary"> + Mark Attendance </a>
 </div>
-
-
-
-
 
 <div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="card p-4 text-center">
+      <h5>Present</h5>
 
+      <h2 class="text-success">{{present_count}}</h2>
+    </div>
+  </div>
 
+  <div class="col-md-4">
+    <div class="card p-4 text-center">
+      <h5>Absent</h5>
 
-<div class="col-md-4">
+      <h2 class="text-danger">{{absent_count}}</h2>
+    </div>
+  </div>
 
+  <div class="col-md-4">
+    <div class="card p-4 text-center">
+      <h5>Total</h5>
 
-<div class="card p-4 text-center">
-
-
-<h5>
-Present
-</h5>
-
-
-<h2 class="text-success">
-
-{{present_count}}
-
-</h2>
-
-
+      <h2 class="text-primary">{{total_count}}</h2>
+    </div>
+  </div>
 </div>
-
-
-</div>
-
-
-
-
-
-<div class="col-md-4">
-
-
-<div class="card p-4 text-center">
-
-
-<h5>
-Absent
-</h5>
-
-
-<h2 class="text-danger">
-
-{{absent_count}}
-
-</h2>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-<div class="col-md-4">
-
-
-<div class="card p-4 text-center">
-
-
-<h5>
-Total
-</h5>
-
-
-<h2 class="text-primary">
-
-{{total_count}}
-
-</h2>
-
-
-</div>
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
 
 <div class="card p-4">
+  <table class="table table-hover">
+    <thead>
+      <tr>
+        <th>Student</th>
 
+        <th>Date</th>
 
-<table class="table table-hover">
+        <th>Status</th>
+      </tr>
+    </thead>
 
+    <tbody>
+      {% for record in attendance %}
 
-<thead>
+      <tr>
+        <td>{{record.student}}</td>
 
-<tr>
+        <td>{{record.date}}</td>
 
-<th>
-Student
-</th>
+        <td>
+          {% if record.status == "Present" %}
 
+          <span class="badge bg-success"> Present </span>
 
-<th>
-Date
-</th>
+          {% else %}
 
+          <span class="badge bg-danger"> Absent </span>
 
-<th>
-Status
-</th>
+          {% endif %}
+        </td>
+      </tr>
 
+      {% empty %}
 
-</tr>
+      <tr>
+        <td colspan="3" class="text-center">No Attendance Record</td>
+      </tr>
 
-</thead>
-
-
-
-<tbody>
-
-
-{% for record in attendance %}
-
-
-
-<tr>
-
-
-<td>
-
-{{record.student}}
-
-</td>
-
-
-<td>
-
-{{record.date}}
-
-</td>
-
-
-<td>
-
-
-
-{% if record.status == "Present" %}
-
-
-<span class="badge bg-success">
-
-Present
-
-</span>
-
-
-
-{% else %}
-
-
-<span class="badge bg-danger">
-
-Absent
-
-</span>
-
-
-
-{% endif %}
-
-
-
-</td>
-
-
-</tr>
-
-
-
-{% empty %}
-
-
-
-<tr>
-
-<td colspan="3" class="text-center">
-
-No Attendance Record
-
-</td>
-
-
-</tr>
-
-
-
-{% endfor %}
-
-
-
-</tbody>
-
-
-</table>
-
-
+      {% endfor %}
+    </tbody>
+  </table>
 </div>
-
-
 
 {% endblock %}

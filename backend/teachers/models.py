@@ -18,11 +18,7 @@ class Teacher(models.Model):
 
     experience = models.IntegerField()
 
-
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
-
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
 

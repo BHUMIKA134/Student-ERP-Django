@@ -6,31 +6,17 @@ from django.db import models
 from students.models import Student
 
 
-
 class Result(models.Model):
 
-    student = models.ForeignKey(
-        Student,
-        on_delete=models.CASCADE
-    )
+    student = models.ForeignKey(Student, on_delete=models.CASCADE)
 
-
-    subject = models.CharField(
-        max_length=100
-    )
-
+    subject = models.CharField(max_length=100)
 
     marks = models.IntegerField()
 
-
     semester = models.IntegerField()
 
-
-
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
-
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def grade(self):
 
@@ -51,8 +37,6 @@ class Result(models.Model):
 
         else:
             return "F"
-
-
 
     def __str__(self):
 

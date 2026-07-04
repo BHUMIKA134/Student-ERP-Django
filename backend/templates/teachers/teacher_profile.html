@@ -1,139 +1,51 @@
-{% extends 'base.html' %}
-
-
-
-{% block content %}
-
-
-
+{% extends 'base.html' %} {% block content %}
 
 <div class="card p-5">
+  <h2>Teacher Profile</h2>
 
+  <hr />
 
+  <div class="row">
+    <div class="col-md-4">
+      {% if teacher.photo %}
 
-<h2>
+      <img src="{{teacher.photo.url}}" class="img-fluid rounded" width="220" />
 
-Teacher Profile
+      {% else %}
 
-</h2>
+      <div class="bg-secondary text-white p-5 rounded">No Photo</div>
 
+      {% endif %}
+    </div>
 
-<hr>
+    <div class="col-md-8">
+      <h3>{{teacher.name}}</h3>
 
+      <p>
+        <b>Email:</b>
 
+        {{teacher.email}}
+      </p>
 
+      <p>
+        <b>Phone:</b>
 
-<div class="row">
+        {{teacher.phone}}
+      </p>
 
+      <p>
+        <b>Subject:</b>
 
+        {{teacher.subject}}
+      </p>
 
-<div class="col-md-4">
+      <p>
+        <b>Experience:</b>
 
-
-{% if teacher.photo %}
-
-
-<img src="{{teacher.photo.url}}"
-
-class="img-fluid rounded"
-
-width="220">
-
-
-
-{% else %}
-
-
-<div class="bg-secondary text-white p-5 rounded">
-
-No Photo
-
+        {{teacher.experience}} Years
+      </p>
+    </div>
+  </div>
 </div>
-
-
-
-{% endif %}
-
-
-
-</div>
-
-
-
-
-
-
-
-<div class="col-md-8">
-
-
-<h3>
-
-{{teacher.name}}
-
-</h3>
-
-
-
-<p>
-
-<b>Email:</b>
-
-{{teacher.email}}
-
-</p>
-
-
-
-
-<p>
-
-<b>Phone:</b>
-
-{{teacher.phone}}
-
-</p>
-
-
-
-
-<p>
-
-<b>Subject:</b>
-
-{{teacher.subject}}
-
-</p>
-
-
-
-
-<p>
-
-<b>Experience:</b>
-
-{{teacher.experience}}
-
-Years
-
-</p>
-
-
-
-</div>
-
-
-
-
-</div>
-
-
-
-
-</div>
-
-
-
-
 
 {% endblock %}

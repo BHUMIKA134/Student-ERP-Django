@@ -1,49 +1,15 @@
-{% extends 'base.html' %}
-
-
-
-{% block content %}
-
-
+{% extends 'base.html' %} {% block content %}
 
 <div class="card p-5">
+  <h2>Mark Attendance</h2>
 
+  <hr />
 
-<h2>
+  <form method="POST">
+    {% csrf_token %} {{form.as_p}}
 
-Mark Attendance
-
-</h2>
-
-
-<hr>
-
-
-
-<form method="POST">
-
-
-{% csrf_token %}
-
-
-{{form.as_p}}
-
-
-
-<button class="btn btn-success">
-
-Save Attendance
-
-</button>
-
-
-
-</form>
-
-
-
+    <button class="btn btn-success">Save Attendance</button>
+  </form>
 </div>
-
-
 
 {% endblock %}

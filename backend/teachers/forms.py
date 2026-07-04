@@ -9,13 +9,4 @@ class TeacherForm(forms.ModelForm):
 
         model = Teacher
 
-        fields = [
-
-            'name',
-            'email',
-            'phone',
-            'subject',
-            'qualification',
-            'experience'
-
-        ]
+        fields = ["name", "email", "phone", "subject", "qualification", "experience"]
