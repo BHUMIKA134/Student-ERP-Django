@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+
+
+
+<div class="card p-5">
+
+
+<h2>
+
+Student Profile
+
+</h2>
+
+
+
+<hr>
+
+
+
+<div class="row">
+
+
+
+<div class="col-md-4">
+
+
+{% if student.photo %}
+
+
+<img src="{{student.photo.url}}"
+
+class="img-fluid rounded"
+
+width="200">
+
+
+{% else %}
+
+
+<div class="bg-secondary p-5 text-white rounded">
+
+No Photo
+
+</div>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+
+
+<div class="col-md-8">
+
+
+<h3>
+
+{{student.name}}
+
+</h3>
+
+
+<p>
+<b>Email:</b>
+{{student.email}}
+</p>
+
+
+<p>
+<b>Phone:</b>
+{{student.phone}}
+</p>
+
+
+<p>
+<b>Course:</b>
+{{student.course}}
+</p>
+
+
+<p>
+<b>Semester:</b>
+{{student.semester}}
+</p>
+
+
+<p>
+<b>Address:</b>
+{{student.address}}
+</p>
+
+
+
+
+{% if student.document %}
+
+<a href="{{student.document.url}}"
+
+class="btn btn-info">
+
+View Document
+
+</a>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+{% endblock %}
